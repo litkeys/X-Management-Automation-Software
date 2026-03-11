@@ -1,0 +1,46 @@
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+dev-debug.log
+
+# Dependency directories
+node_modules/
+
+# Build output
+dist/
+build/
+release-builds/
+
+# Environment variables (never commit secrets)
+.env
+.env.local
+.env.*.local
+
+# Playwright / browser caches (local installs)
+.cache/
+ms-playwright/
+*/.local-browsers/
+
+# Editor directories and files
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# OS specific
+.DS_Store
+Thumbs.db
+
+# Task files
+tasks.json
+tasks/
+
+# Cursor / Windsurf config
+.cursor/
+.windsurfrules

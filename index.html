@@ -1,0 +1,1485 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="UTF-8" />
+		<title>X Management Automation Software (XMAS)</title>
+		<meta
+			http-equiv="Content-Security-Policy"
+			content="script-src 'self' 'unsafe-inline' https://platform.twitter.com;"
+		/>
+		<link rel="stylesheet" href="./dist/styles/main.css" />
+	</head>
+	<body>
+		<div class="container">
+			<header>
+				<h1>XMAS Is Here</h1>
+				<p class="version-info">
+					<!-- We are using Node.js <span id="node-version"></span>,
+					Chromium <span id="chrome-version"></span>, and Electron
+					<span id="electron-version"></span>. -->
+					So that your day feels like Xmas without boring tasks on X.
+				</p>
+			</header>
+
+			<main>
+				<!-- Tab Navigation -->
+				<div class="tabs-container">
+					<div class="tabs-nav">
+						<button
+							class="tab-button active"
+							data-tab="comments-tab"
+						>
+							<svg
+								class="tab-icon"
+								xmlns="http://www.w3.org/2000/svg"
+								viewBox="0 0 24 24"
+								width="18"
+								height="18"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="2"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+							>
+								<path
+									d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"
+								></path>
+							</svg>
+							Comments
+						</button>
+						<button class="tab-button" data-tab="dms-tab">
+							<svg
+								class="tab-icon"
+								xmlns="http://www.w3.org/2000/svg"
+								viewBox="0 0 24 24"
+								width="18"
+								height="18"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="2"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+							>
+								<path
+									d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
+								></path>
+								<polyline points="22,6 12,13 2,6"></polyline>
+							</svg>
+							DMs
+						</button>
+						<button class="tab-button" data-tab="giveaways-tab">
+							<svg
+								class="tab-icon"
+								xmlns="http://www.w3.org/2000/svg"
+								viewBox="0 0 24 24"
+								width="18"
+								height="18"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="2"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+							>
+								<path d="M20 12v10H4V12"></path>
+								<path d="M2 7h20v5H2z"></path>
+								<path d="M12 22V7"></path>
+								<path
+									d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"
+								></path>
+								<path
+									d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"
+								></path>
+							</svg>
+							Giveaways
+						</button>
+						<button class="tab-button" data-tab="personas-tab">
+							<svg
+								class="tab-icon"
+								xmlns="http://www.w3.org/2000/svg"
+								viewBox="0 0 24 24"
+								width="18"
+								height="18"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="2"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+							>
+								<path
+									d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"
+								></path>
+								<circle cx="12" cy="7" r="4"></circle>
+							</svg>
+							Personas
+						</button>
+						<button class="tab-button" data-tab="settings-tab">
+							<svg
+								class="tab-icon"
+								xmlns="http://www.w3.org/2000/svg"
+								viewBox="0 0 24 24"
+								width="18"
+								height="18"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="2"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+							>
+								<circle cx="12" cy="12" r="3"></circle>
+								<path
+									d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"
+								></path>
+							</svg>
+							Settings
+						</button>
+					</div>
+
+					<!-- Comments Tab Content -->
+					<div class="tab-content active" id="comments-tab">
+						<section class="login-section">
+							<h2>X Login</h2>
+							<div class="login-status-container">
+								<div id="login-status" class="status-message">
+									Please log in to X to continue.
+								</div>
+								<div class="login-progress">
+									<div class="progress-step" data-step="1">
+										<div class="step-number">1</div>
+										<div class="step-label">Launch</div>
+									</div>
+									<div class="progress-step" data-step="2">
+										<div class="step-number">2</div>
+										<div class="step-label">Email</div>
+									</div>
+									<div class="progress-step" data-step="3">
+										<div class="step-number">3</div>
+										<div class="step-label">Verify</div>
+									</div>
+									<div class="progress-step" data-step="4">
+										<div class="step-number">4</div>
+										<div class="step-label">Password</div>
+									</div>
+									<div class="progress-step" data-step="5">
+										<div class="step-number">5</div>
+										<div class="step-label">Complete</div>
+									</div>
+								</div>
+							</div>
+
+							<div class="login-mode-container">
+								<div class="login-mode-header">
+									<h3>Login Mode</h3>
+									<div class="login-mode-toggle">
+										<input
+											type="checkbox"
+											id="login-mode-toggle"
+										/>
+										<label
+											class="toggle-switch"
+											for="login-mode-toggle"
+										>
+											<span class="toggle-slider"></span>
+										</label>
+										<div class="toggle-labels">
+											<span class="manual-label"
+												>Manual</span
+											>
+											<span class="auto-label"
+												>Automatic</span
+											>
+										</div>
+									</div>
+								</div>
+								<p class="login-mode-description">
+									Manual mode requires you to enter
+									credentials in the browser. Automatic mode
+									uses saved credentials to log in
+									automatically.
+								</p>
+							</div>
+
+							<div class="login-instructions">
+								<h3>Login Instructions:</h3>
+								<ol>
+									<li class="instruction-step" data-step="1">
+										<strong>Launch Browser:</strong> Click
+										the "Launch Browser" button below to
+										open X's login page in a separate
+										browser window
+									</li>
+									<li class="instruction-step" data-step="2">
+										<strong>Enter Email:</strong> Enter your
+										X email address or username in the
+										browser window
+									</li>
+									<li class="instruction-step" data-step="3">
+										<strong
+											>Verification (if needed):</strong
+										>
+										Complete any security verification if
+										required (email or phone verification)
+									</li>
+									<li class="instruction-step" data-step="4">
+										<strong>Enter Password:</strong> Enter
+										your X password to complete the login
+										process
+									</li>
+									<li class="instruction-step" data-step="5">
+										<strong>Completion:</strong> The app
+										will automatically detect when you've
+										successfully logged in and save your
+										session
+									</li>
+								</ol>
+								<div class="browser-opens-note">
+									<strong>Note:</strong> The browser will open
+									in a separate window, not within this
+									application.
+								</div>
+							</div>
+
+							<div class="cta-buttons">
+								<button
+									id="x-login-launch-button"
+									class="primary-button"
+								>
+									Launch Browser
+								</button>
+								<button
+									id="x-browser-close-button"
+									class="secondary-button"
+								>
+									Close Browser
+								</button>
+							</div>
+
+							<div class="login-tips">
+								<h4>Tips:</h4>
+								<ul>
+									<li>
+										Make sure you're using a valid X account
+									</li>
+									<li>
+										Your login session will be securely
+										saved for future use
+									</li>
+									<li>
+										If you encounter CAPTCHA challenges,
+										solve them manually
+									</li>
+									<li>
+										If you face login issues, try closing
+										and restarting the app
+									</li>
+								</ul>
+							</div>
+						</section>
+
+						<!-- Recent Engaged Posts Section -->
+						<section class="form-section" id="recent-posts-section">
+							<h2>Recent Engaged Posts</h2>
+							<form
+								class="recent-posts-form"
+								id="recent-posts-form"
+							>
+								<div class="form-group">
+									<div class="helper-text">
+										Recently engaged posts will appear
+										below. The gallery shows the 20 most
+										recent posts you've interacted with
+										through the app.
+									</div>
+
+									<div
+										id="twitter-posts-container"
+										class="twitter-posts-container"
+									>
+										<div
+											id="no-posts-message"
+											class="no-posts-message"
+										>
+											No recent posts found. Posts you
+											engage with will appear here.
+										</div>
+										<div class="gallery-wrapper">
+											<div
+												id="twitter-posts-gallery"
+												class="twitter-posts-gallery"
+											></div>
+										</div>
+									</div>
+
+									<button
+										type="button"
+										id="clear-posts-button"
+										class="danger-button clear-posts-button"
+									>
+										Clear Engagement History
+									</button>
+
+									<div
+										class="posts-cleared-notification"
+										id="posts-cleared-notification"
+									>
+										<span
+											>Engagement history cleared
+											successfully!</span
+										>
+										<span class="close-notification"
+											>×</span
+										>
+									</div>
+								</div>
+							</form>
+						</section>
+
+						<!-- Keyword Entry UI Section -->
+						<section
+							class="form-section"
+							id="engagement-settings-section"
+						>
+							<h2>Engagement Settings</h2>
+
+							<form
+								class="engagement-settings-form"
+								id="engagement-settings-form"
+								style="margin-bottom: 20px"
+								novalidate
+							>
+								<div class="segmented-buttons-container">
+									<div class="segmented-control">
+										<input
+											type="radio"
+											name="feed-source"
+											id="feed-home"
+											value="home"
+											checked
+										/>
+										<label for="feed-home">Home</label>
+
+										<input
+											type="radio"
+											name="feed-source"
+											id="feed-following"
+											value="following"
+										/>
+										<label for="feed-following"
+											>Following</label
+										>
+
+										<input
+											type="radio"
+											name="feed-source"
+											id="feed-search"
+											value="search"
+										/>
+										<label for="feed-search">Search</label>
+									</div>
+								</div>
+
+								<div class="form-group">
+									<label for="keyword-input">Keywords</label>
+									<input
+										type="text"
+										id="keyword-input"
+										name="keywords"
+										placeholder="Enter keywords (separate multiple with commas)"
+									/>
+									<div class="helper-text">
+										Enter topics or phrases you want to
+										search for on X
+									</div>
+									<div class="keyword-examples">
+										<span class="keyword-example"
+											>AI productivity</span
+										>
+										<span class="keyword-example"
+											>crypto news</span
+										>
+										<span class="keyword-example"
+											>tech startups</span
+										>
+									</div>
+									<div
+										class="error-text"
+										id="keyword-error"
+									></div>
+								</div>
+
+								<div class="form-group">
+									<label for="engagement-count"
+										>Number of Posts to Engage With</label
+									>
+									<input
+										type="number"
+										id="engagement-count"
+										name="engagementCount"
+										min="1"
+										max="500"
+										value="100"
+									/>
+									<div class="helper-text">
+										Enter the number of posts you want to
+										engage with
+									</div>
+									<div
+										class="error-text"
+										id="engagement-error"
+									></div>
+								</div>
+
+								<div class="form-group">
+									<label for="comment-style"
+										>Comment Styling Instructions</label
+									>
+									<textarea
+										id="comment-style"
+										name="commentStyle"
+										rows="5"
+										maxlength="300"
+										placeholder="Enter styling instructions for generated comments (e.g. tone, format, hashtags)"
+									></textarea>
+									<div class="helper-text">
+										Specify how comments should be generated
+										(tone, accents, hashtags, etc.)
+										<span id="comment-style-counter"
+											>0/300 characters (0/50 words)</span
+										>
+									</div>
+									<div
+										class="error-text"
+										id="comment-style-error"
+									></div>
+								</div>
+
+								<button
+									type="submit"
+									class="engagement-settings-submit-button"
+									id="engagement-settings-submit"
+								>
+									Save Settings
+								</button>
+
+								<div
+									class="engagement-settings-saved"
+									id="settings-saved-notification"
+								>
+									<span>Settings saved successfully!</span>
+									<span class="close-notification">×</span>
+								</div>
+							</form>
+						</section>
+					</div>
+
+					<!-- DMs Tab Content -->
+					<div class="tab-content" id="dms-tab">
+						<section class="login-section">
+							<h2>X Login</h2>
+							<div class="login-status-container">
+								<div
+									id="login-status-dms"
+									class="status-message"
+								>
+									Please log in to X to continue.
+								</div>
+								<div class="login-progress">
+									<div class="progress-step" data-step="1">
+										<div class="step-number">1</div>
+										<div class="step-label">Launch</div>
+									</div>
+									<div class="progress-step" data-step="2">
+										<div class="step-number">2</div>
+										<div class="step-label">Email</div>
+									</div>
+									<div class="progress-step" data-step="3">
+										<div class="step-number">3</div>
+										<div class="step-label">Verify</div>
+									</div>
+									<div class="progress-step" data-step="4">
+										<div class="step-number">4</div>
+										<div class="step-label">Password</div>
+									</div>
+									<div class="progress-step" data-step="5">
+										<div class="step-number">5</div>
+										<div class="step-label">Complete</div>
+									</div>
+								</div>
+							</div>
+
+							<div class="login-mode-container">
+								<div class="login-mode-header">
+									<h3>Login Mode</h3>
+									<div class="login-mode-toggle">
+										<input
+											type="checkbox"
+											id="login-mode-toggle-dms"
+										/>
+										<label
+											class="toggle-switch"
+											for="login-mode-toggle-dms"
+										>
+											<span class="toggle-slider"></span>
+										</label>
+										<div class="toggle-labels">
+											<span class="manual-label"
+												>Manual</span
+											>
+											<span class="auto-label"
+												>Automatic</span
+											>
+										</div>
+									</div>
+								</div>
+								<p class="login-mode-description">
+									Manual mode requires you to enter
+									credentials in the browser. Automatic mode
+									uses saved credentials to log in
+									automatically.
+								</p>
+							</div>
+
+							<div class="login-instructions">
+								<h3>Login Instructions:</h3>
+								<ol>
+									<li class="instruction-step" data-step="1">
+										<strong>Launch Browser:</strong> Click
+										the "Launch Browser" button below to
+										open X's login page in a separate
+										browser window
+									</li>
+									<li class="instruction-step" data-step="2">
+										<strong>Enter Email:</strong> Enter your
+										X email address or username in the
+										browser window
+									</li>
+									<li class="instruction-step" data-step="3">
+										<strong
+											>Verification (if needed):</strong
+										>
+										Complete any security verification if
+										required (email or phone verification)
+									</li>
+									<li class="instruction-step" data-step="4">
+										<strong>Enter Password:</strong> Enter
+										your X password to complete the login
+										process
+									</li>
+									<li class="instruction-step" data-step="5">
+										<strong>Completion:</strong> The app
+										will automatically detect when you've
+										successfully logged in and save your
+										session
+									</li>
+								</ol>
+								<div class="browser-opens-note">
+									<strong>Note:</strong> The browser will open
+									in a separate window, not within this
+									application.
+								</div>
+							</div>
+
+							<div class="cta-buttons">
+								<button
+									id="x-login-launch-button-dms"
+									class="primary-button"
+								>
+									Launch Browser
+								</button>
+								<button
+									id="x-browser-close-button-dms"
+									class="secondary-button"
+								>
+									Close Browser
+								</button>
+							</div>
+
+							<div class="login-tips">
+								<h4>Tips:</h4>
+								<ul>
+									<li>
+										Make sure you're using a valid X account
+									</li>
+									<li>
+										Your login session will be securely
+										saved for future use
+									</li>
+									<li>
+										If you encounter CAPTCHA challenges,
+										solve them manually
+									</li>
+									<li>
+										If you face login issues, try closing
+										and restarting the app
+									</li>
+								</ul>
+							</div>
+						</section>
+
+						<!-- Recent DMed Users Section -->
+						<section
+							class="form-section"
+							id="recent-dmed-users-section"
+						>
+							<h2>Recently DMed Profiles</h2>
+							<form
+								class="recent-dmed-users-form"
+								id="recent-dmed-users-form"
+							>
+								<div class="form-group">
+									<div class="helper-text">
+										Recently DMed profiles will appear
+										below. The gallery shows the 20 most
+										recent profiles you've sent DMs to
+										through the app.
+									</div>
+
+									<div
+										id="dmed-users-container"
+										class="twitter-posts-container"
+									>
+										<div
+											id="no-dmed-users-message"
+											class="no-posts-message"
+										>
+											No recently DMed profiles found.
+											Profiles you DM will appear here.
+										</div>
+										<div class="gallery-wrapper">
+											<div
+												id="dmed-users-gallery"
+												class="twitter-posts-gallery"
+											></div>
+										</div>
+									</div>
+
+									<button
+										type="button"
+										id="clear-dmed-users-button"
+										class="danger-button clear-posts-button"
+									>
+										Clear DM History
+									</button>
+
+									<div
+										class="posts-cleared-notification"
+										id="dmed-users-cleared-notification"
+									>
+										<span
+											>DM history cleared
+											successfully!</span
+										>
+										<span class="close-notification"
+											>×</span
+										>
+									</div>
+								</div>
+							</form>
+						</section>
+
+						<section class="form-section" id="dm-settings-section">
+							<h2>DM Settings</h2>
+							<form
+								class="engagement-settings-form"
+								id="dm-settings-form"
+								style="margin-bottom: 20px"
+								novalidate
+							>
+								<div class="form-group">
+									<label for="dm-keyword-input"
+										>Keywords</label
+									>
+									<input
+										type="text"
+										id="dm-keyword-input"
+										name="dmKeywords"
+										placeholder="Enter keywords to find profiles to DM (separate multiple with commas)"
+									/>
+									<div class="helper-text">
+										Enter topics or niches you want to find
+										profiles to DM
+									</div>
+									<div class="keyword-examples">
+										<span class="keyword-example"
+											>business owners</span
+										>
+										<span class="keyword-example"
+											>entrepreneurs</span
+										>
+										<span class="keyword-example"
+											>marketing</span
+										>
+									</div>
+									<div
+										class="error-text"
+										id="dm-keyword-error"
+									></div>
+								</div>
+
+								<div class="form-group">
+									<label for="dm-count"
+										>Number of DMs to Send Out</label
+									>
+									<input
+										type="number"
+										id="dm-count"
+										name="dmCount"
+										min="1"
+										max="500"
+										value="20"
+									/>
+									<div class="helper-text">
+										Enter the number of DMs you want to send
+										out
+									</div>
+									<div
+										class="error-text"
+										id="dm-count-error"
+									></div>
+								</div>
+
+								<div class="form-group">
+									<label for="dm-message"
+										>DM Message Template</label
+									>
+									<textarea
+										id="dm-message"
+										name="dmMessage"
+										rows="5"
+										maxlength="300"
+										placeholder="Enter your message template here. Use {name} to personalize with the recipient's name."
+									></textarea>
+									<div class="helper-text">
+										Create a message template. Use {name} to
+										insert the recipient's name.
+										<span id="dm-message-counter"
+											>0/300 characters (0/50 words)</span
+										>
+									</div>
+									<div
+										class="error-text"
+										id="dm-message-error"
+									></div>
+								</div>
+
+								<button
+									type="submit"
+									class="engagement-settings-submit-button"
+									id="dm-settings-submit"
+								>
+									Save DM Settings
+								</button>
+
+								<div
+									class="engagement-settings-saved"
+									id="dm-settings-saved-notification"
+								>
+									<span>DM settings saved successfully!</span>
+									<span class="close-notification">×</span>
+								</div>
+							</form>
+						</section>
+					</div>
+
+					<!-- Giveaways Tab Content -->
+					<div class="tab-content" id="giveaways-tab">
+						<section class="login-section">
+							<h2>X Login</h2>
+							<div class="login-status-container">
+								<div
+									id="login-status-giveaways"
+									class="status-message"
+								>
+									Please log in to X to continue.
+								</div>
+								<div class="login-progress">
+									<div class="progress-step" data-step="1">
+										<div class="step-number">1</div>
+										<div class="step-label">Launch</div>
+									</div>
+									<div class="progress-step" data-step="2">
+										<div class="step-number">2</div>
+										<div class="step-label">Email</div>
+									</div>
+									<div class="progress-step" data-step="3">
+										<div class="step-number">3</div>
+										<div class="step-label">Verify</div>
+									</div>
+									<div class="progress-step" data-step="4">
+										<div class="step-number">4</div>
+										<div class="step-label">Password</div>
+									</div>
+									<div class="progress-step" data-step="5">
+										<div class="step-number">5</div>
+										<div class="step-label">Complete</div>
+									</div>
+								</div>
+							</div>
+
+							<div class="login-mode-container">
+								<div class="login-mode-header">
+									<h3>Login Mode</h3>
+									<div class="login-mode-toggle">
+										<input
+											type="checkbox"
+											id="login-mode-toggle-giveaways"
+										/>
+										<label
+											class="toggle-switch"
+											for="login-mode-toggle-giveaways"
+										>
+											<span class="toggle-slider"></span>
+										</label>
+										<div class="toggle-labels">
+											<span class="manual-label"
+												>Manual</span
+											>
+											<span class="auto-label"
+												>Automatic</span
+											>
+										</div>
+									</div>
+								</div>
+								<p class="login-mode-description">
+									Manual mode requires you to enter
+									credentials in the browser. Automatic mode
+									uses saved credentials to log in
+									automatically.
+								</p>
+							</div>
+
+							<div class="login-instructions">
+								<h3>Login Instructions:</h3>
+								<ol>
+									<li class="instruction-step" data-step="1">
+										<strong>Launch Browser:</strong> Click
+										the "Launch Browser" button below to
+										open X's login page in a separate
+										browser window
+									</li>
+									<li class="instruction-step" data-step="2">
+										<strong>Enter Email:</strong> Enter your
+										X email address or username in the
+										browser window
+									</li>
+									<li class="instruction-step" data-step="3">
+										<strong
+											>Verification (if needed):</strong
+										>
+										Complete any security verification if
+										required (email or phone verification)
+									</li>
+									<li class="instruction-step" data-step="4">
+										<strong>Enter Password:</strong> Enter
+										your X password to complete the login
+										process
+									</li>
+									<li class="instruction-step" data-step="5">
+										<strong>Completion:</strong> The app
+										will automatically detect when you've
+										successfully logged in and save your
+										session
+									</li>
+								</ol>
+								<div class="browser-opens-note">
+									<strong>Note:</strong> The browser will open
+									in a separate window, not within this
+									application.
+								</div>
+							</div>
+
+							<div class="cta-buttons">
+								<button
+									id="x-login-launch-button-giveaways"
+									class="primary-button"
+								>
+									Launch Browser
+								</button>
+								<button
+									id="x-browser-close-button-giveaways"
+									class="secondary-button"
+								>
+									Close Browser
+								</button>
+							</div>
+
+							<div class="login-tips">
+								<h4>Tips:</h4>
+								<ul>
+									<li>
+										Make sure you're using a valid X account
+									</li>
+									<li>
+										Your login session will be securely
+										saved for future use
+									</li>
+									<li>
+										If you encounter CAPTCHA challenges,
+										solve them manually
+									</li>
+									<li>
+										If you face login issues, try closing
+										and restarting the app
+									</li>
+								</ul>
+							</div>
+						</section>
+
+						<!-- Giveaway Settings Section -->
+						<section
+							class="form-section"
+							id="giveaway-settings-section"
+						>
+							<h2>Giveaway Settings</h2>
+							<form
+								class="engagement-settings-form"
+								id="giveaway-settings-form"
+								style="margin-bottom: 20px"
+								novalidate
+							>
+								<div class="form-group">
+									<label for="giveaway-post-link"
+										>Giveaway Post Link</label
+									>
+									<input
+										type="text"
+										id="giveaway-post-link"
+										name="giveawayPostLink"
+										placeholder="Enter the URL of the giveaway post (e.g., https://x.com/username/status/123456789)"
+									/>
+									<div class="helper-text">
+										Enter the direct link to the X post
+										containing the giveaway
+									</div>
+									<div
+										class="error-text"
+										id="giveaway-post-link-error"
+									></div>
+								</div>
+
+								<div class="form-group">
+									<label for="reply-comment-template"
+										>Reply Comment Template</label
+									>
+									<textarea
+										id="reply-comment-template"
+										name="replyCommentTemplate"
+										rows="5"
+										maxlength="300"
+										placeholder="Enter the template for replies to giveaway comments"
+									></textarea>
+									<div class="helper-text">
+										Specify what to reply to each comment on
+										the giveaway post
+										<span id="reply-comment-counter"
+											>0/300 characters (0/50 words)</span
+										>
+									</div>
+									<div
+										class="error-text"
+										id="reply-comment-error"
+									></div>
+								</div>
+
+								<div class="form-group">
+									<label for="followup-message-template"
+										>Follow-up Message Template</label
+									>
+									<textarea
+										id="followup-message-template"
+										name="followupMessageTemplate"
+										rows="5"
+										maxlength="300"
+										placeholder="Enter the follow-up DM message to send after replying. Use {name} to personalize with the recipient's name."
+									></textarea>
+									<div class="helper-text">
+										Create a follow-up DM template. Use
+										{name} to insert the recipient's name.
+										<span id="followup-message-counter"
+											>0/300 characters (0/50 words)</span
+										>
+									</div>
+									<div
+										class="error-text"
+										id="followup-message-error"
+									></div>
+								</div>
+
+								<button
+									type="submit"
+									class="engagement-settings-submit-button"
+									id="giveaway-settings-submit"
+								>
+									Save Giveaway Settings
+								</button>
+
+								<div
+									class="engagement-settings-saved"
+									id="giveaway-settings-saved-notification"
+								>
+									<span
+										>Giveaway settings saved
+										successfully!</span
+									>
+									<span class="close-notification">×</span>
+								</div>
+							</form>
+						</section>
+					</div>
+
+					<!-- Personas Tab Content -->
+					<div class="tab-content" id="personas-tab">
+						<section class="login-section">
+							<h2>X Login</h2>
+							<div class="login-status-container">
+								<div
+									id="login-status-personas"
+									class="status-message"
+								>
+									Please log in to X to continue.
+								</div>
+								<div class="login-progress">
+									<div class="progress-step" data-step="1">
+										<div class="step-number">1</div>
+										<div class="step-label">Launch</div>
+									</div>
+									<div class="progress-step" data-step="2">
+										<div class="step-number">2</div>
+										<div class="step-label">Email</div>
+									</div>
+									<div class="progress-step" data-step="3">
+										<div class="step-number">3</div>
+										<div class="step-label">Verify</div>
+									</div>
+									<div class="progress-step" data-step="4">
+										<div class="step-number">4</div>
+										<div class="step-label">Password</div>
+									</div>
+									<div class="progress-step" data-step="5">
+										<div class="step-number">5</div>
+										<div class="step-label">Complete</div>
+									</div>
+								</div>
+							</div>
+
+							<div class="login-mode-container">
+								<div class="login-mode-header">
+									<h3>Login Mode</h3>
+									<div class="login-mode-toggle">
+										<input
+											type="checkbox"
+											id="login-mode-toggle-personas"
+										/>
+										<label
+											class="toggle-switch"
+											for="login-mode-toggle-personas"
+										>
+											<span class="toggle-slider"></span>
+										</label>
+										<div class="toggle-labels">
+											<span class="manual-label"
+												>Manual</span
+											>
+											<span class="auto-label"
+												>Automatic</span
+											>
+										</div>
+									</div>
+								</div>
+								<p class="login-mode-description">
+									Manual mode requires you to enter
+									credentials in the browser. Automatic mode
+									uses saved credentials to log in
+									automatically.
+								</p>
+							</div>
+
+							<div class="login-instructions">
+								<h3>Login Instructions:</h3>
+								<ol>
+									<li class="instruction-step" data-step="1">
+										<strong>Launch Browser:</strong> Click
+										the "Launch Browser" button below to
+										open X's login page in a separate
+										browser window
+									</li>
+									<li class="instruction-step" data-step="2">
+										<strong>Enter Email:</strong> Enter your
+										X email address or username in the
+										browser window
+									</li>
+									<li class="instruction-step" data-step="3">
+										<strong
+											>Verification (if needed):</strong
+										>
+										Complete any security verification if
+										required (email or phone verification)
+									</li>
+									<li class="instruction-step" data-step="4">
+										<strong>Enter Password:</strong> Enter
+										your X password to complete the login
+										process
+									</li>
+									<li class="instruction-step" data-step="5">
+										<strong>Completion:</strong> The app
+										will automatically detect when you've
+										successfully logged in and save your
+										session
+									</li>
+								</ol>
+								<div class="browser-opens-note">
+									<strong>Note:</strong> The browser will open
+									in a separate window, not within this
+									application.
+								</div>
+							</div>
+
+							<div class="cta-buttons">
+								<button
+									id="x-login-launch-button-personas"
+									class="primary-button"
+								>
+									Launch Browser
+								</button>
+								<button
+									id="x-browser-close-button-personas"
+									class="secondary-button"
+								>
+									Close Browser
+								</button>
+							</div>
+
+							<div class="login-tips">
+								<h4>Tips:</h4>
+								<ul>
+									<li>
+										Make sure you're using a valid X account
+									</li>
+									<li>
+										Your login session will be securely
+										saved for future use
+									</li>
+									<li>
+										If you encounter CAPTCHA challenges,
+										solve them manually
+									</li>
+									<li>
+										If you face login issues, try closing
+										and restarting the app
+									</li>
+								</ul>
+							</div>
+						</section>
+
+						<!-- Persona Settings Section -->
+						<section
+							class="form-section"
+							id="persona-settings-section"
+						>
+							<h2>Persona Settings</h2>
+							<form
+								class="engagement-settings-form"
+								id="persona-settings-form"
+								style="margin-bottom: 20px"
+								novalidate
+							>
+								<div class="form-group">
+									<label for="persona-profile-link"
+										>Profile Link</label
+									>
+									<input
+										type="text"
+										id="persona-profile-link"
+										name="personaProfileLink"
+										placeholder="Enter the X profile URL to clone writing style from (e.g., https://x.com/username)"
+									/>
+									<div class="helper-text">
+										Enter the direct link to the X profile
+										you want to extract writing style and
+										content topics from
+									</div>
+									<div class="keyword-examples">
+										<span class="keyword-example"
+											>https://x.com/elonmusk</span
+										>
+										<span class="keyword-example"
+											>https://x.com/garyvee</span
+										>
+										<span class="keyword-example"
+											>https://x.com/naval</span
+										>
+									</div>
+									<div
+										class="error-text"
+										id="persona-profile-link-error"
+									></div>
+								</div>
+
+								<div class="form-group">
+									<label for="persona-posts-count"
+										>Number of Posts to Extract From</label
+									>
+									<input
+										type="number"
+										id="persona-posts-count"
+										name="personaPostsCount"
+										min="1"
+										max="100"
+										value="20"
+									/>
+									<div class="helper-text">
+										Enter the number of recent posts to
+										analyze for writing style and content
+										topics
+									</div>
+									<div
+										class="error-text"
+										id="persona-posts-count-error"
+									></div>
+								</div>
+
+								<div class="form-group">
+									<label for="extracted-persona-prompt"
+										>Extracted Persona Prompt</label
+									>
+									<textarea
+										id="extracted-persona-prompt"
+										name="extractedPersonaPrompt"
+										rows="5"
+										maxlength="300"
+										placeholder="The extracted persona prompt will appear here after processing the profile..."
+									></textarea>
+									<div class="helper-text">
+										This field will be populated with the
+										extracted writing style and content
+										analysis
+										<span id="persona-prompt-counter"
+											>0/300 characters (0/50 words)</span
+										>
+									</div>
+									<div
+										class="error-text"
+										id="persona-prompt-error"
+									></div>
+								</div>
+
+								<button
+									type="submit"
+									class="engagement-settings-submit-button"
+									id="persona-settings-submit"
+								>
+									Save Persona Settings
+								</button>
+
+								<div
+									class="engagement-settings-saved"
+									id="persona-settings-saved-notification"
+								>
+									<span
+										>Persona settings saved
+										successfully!</span
+									>
+									<span class="close-notification">×</span>
+								</div>
+							</form>
+						</section>
+					</div>
+
+					<!-- Settings Tab Content -->
+					<div class="tab-content" id="settings-tab">
+						<!-- Login Details Section -->
+						<section
+							class="form-section"
+							id="login-details-section"
+						>
+							<h2>X Login Details</h2>
+							<form
+								class="login-details-form"
+								id="login-details-form"
+								autocomplete="off"
+								aria-label="X Login Details"
+								style="margin-bottom: 20px"
+								novalidate
+							>
+								<div class="form-group">
+									<label for="login-email"
+										>Email Address</label
+									>
+									<input
+										type="text"
+										id="login-email"
+										name="email"
+										placeholder="e.g. user@example.com"
+										pattern="^\S+@\S+\.\S+$"
+										required
+										aria-describedby="login-email-helper"
+										class="login-input"
+									/>
+									<div
+										class="helper-text"
+										id="login-email-helper"
+									>
+										Enter the email address associated with
+										your X account.
+									</div>
+									<div
+										class="error-text"
+										id="login-email-error"
+									></div>
+								</div>
+								<div class="form-group">
+									<label for="login-password">Password</label>
+									<input
+										type="password"
+										id="login-password"
+										name="password"
+										placeholder="Your X password"
+										pattern=".{6,}"
+										required
+										aria-describedby="login-password-helper"
+										class="login-input"
+									/>
+									<div
+										class="helper-text"
+										id="login-password-helper"
+									>
+										Enter your X account password.
+										<span style="color: var(--muted-color)"
+											>(Never shared or stored
+											remotely)</span
+										>
+									</div>
+									<div
+										class="error-text"
+										id="login-password-error"
+									></div>
+								</div>
+								<div class="form-group">
+									<label for="login-username"
+										>X Username</label
+									>
+									<input
+										type="text"
+										id="login-username"
+										name="username"
+										placeholder="e.g. elonmusk"
+										pattern="^[A-Za-z0-9_]{1,15}$"
+										required
+										aria-describedby="login-username-helper"
+										class="login-input"
+									/>
+									<div
+										class="helper-text"
+										id="login-username-helper"
+									>
+										Enter your X username (without the @).
+										Example:
+										<span class="keyword-example"
+											>elonmusk</span
+										>
+									</div>
+									<div
+										class="error-text"
+										id="login-username-error"
+									></div>
+								</div>
+								<button
+									type="submit"
+									class="engagement-settings-submit-button"
+									id="login-details-submit"
+								>
+									Save Login Details
+								</button>
+							</form>
+						</section>
+
+						<!-- Secret Key Entry Section -->
+						<section class="form-section" id="secret-key-section">
+							<h2>Activate Your App</h2>
+							<form
+								class="secret-key-form"
+								id="secret-key-form"
+								autocomplete="off"
+								aria-label="Secret Key Entry"
+								style="margin-bottom: 20px"
+								novalidate
+							>
+								<div class="credits-display">
+									<div class="credits-card">
+										<span class="credits-label"
+											>Remaining Comments:</span
+										>
+										<span id="remaining-comment-credits"
+											>-</span
+										>
+									</div>
+									<div class="credits-card">
+										<span class="credits-label"
+											>Remaining DMs:</span
+										>
+										<span id="remaining-dm-credits">-</span>
+									</div>
+									<div class="credits-card">
+										<span class="credits-label"
+											>Remaining Personas:</span
+										>
+										<span id="remaining-persona-credits"
+											>-</span
+										>
+									</div>
+								</div>
+								<div class="form-group">
+									<label for="secret-key">Secret Key</label>
+									<input
+										type="password"
+										id="secret-key"
+										name="secretKey"
+										placeholder="Enter your secret key"
+										required
+										aria-describedby="secret-key-helper"
+										class="login-input"
+									/>
+									<div
+										class="helper-text"
+										id="secret-key-helper"
+									>
+										Enter your secret key to activate
+										premium features.
+										<span style="color: var(--muted-color)"
+											>(Never shared or stored
+											remotely)</span
+										>
+									</div>
+									<div
+										class="error-text"
+										id="secret-key-error"
+									></div>
+									<div
+										class="validation-status"
+										id="secret-key-validation"
+									>
+										<span class="validation-icon"></span>
+										<span class="validation-message"></span>
+									</div>
+								</div>
+								<button
+									type="submit"
+									class="engagement-settings-submit-button"
+									id="secret-key-submit"
+									style="width: 100%"
+								>
+									Redeem
+								</button>
+							</form>
+						</section>
+					</div>
+				</div>
+			</main>
+
+			<footer>
+				<p>&copy; 2025 X Automation App. All rights reserved.</p>
+			</footer>
+		</div>
+
+		<script src="dist/renderer/app.js"></script>
+	</body>
+</html>
